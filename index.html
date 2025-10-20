@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محميات السعودية</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* خريطة صغيرة مثبتة يسار الصفحة */
+    .map-section {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 0.5rem;
+      width: 320px;
+      z-index: 999;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+      font-size: 1rem;
+      margin: 5px 0 8px;
+    }
+
+    #map {
+      height: 280px;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .leaflet-popup-content a {
+      color: #2e7d32;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .leaflet-popup-content a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="map-section">
+    <h2>🗺️ محميات السعودية</h2>
+    <div id="map"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // إنشاء الخريطة (محددة على المملكة)
+    var map = L.map('map', {
+      zoomControl: true,
+      attributionControl: false
+    }).setView([23.8859, 45.0792], 5.2);
+
+    // خريطة الأساس
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      minZoom: 4.5,
+      maxZoom: 9
+    }).addTo(map);
+
+    // توسيع حدود التحريك لتسهيل التنقل
+    var bounds = L.latLngBounds(
+      [14.0, 32.0], // جنوب غرب أوسع
+      [33.5, 56.5]  // شمال شرق أوسع
+    );
+    map.setMaxBounds(bounds);
+    map.on('drag', function() {
+      map.panInsideBounds(bounds, { animate: false });
+    });
+
+    // بيانات المحميات
+    var reserves = [
+      { name: "محمية حرة الحرة", lat: 31.5, lon: 39.5, page: "harrat.html" },
+      { name: "محمية الخنفة", lat: 29.9, lon: 39.2, page: "khanfa.html" },
+      { name: "محمية الطبيق", lat: 29.5, lon: 37.5, page: "tubaiq.html" },
+      { name: "محمية الوعول", lat: 24.5, lon: 46.3, page: "waool.html" },
+      { name: "محمية عروق بني معارض", lat: 20.4, lon: 44.5, page: "uroq.html" },
+      { name: "محمية جرف ريدة", lat: 18.2, lon: 42.4, page: "reefah.html" },
+      { name: "محمية مجامع الهضب", lat: 20.8, lon: 47.6, page: "mahoub.html" },
+      { name: "محمية الخادم", lat: 27.4, lon: 44.2, page: "khadem.html" },
+      { name: "محمية نفود العريق", lat: 23.0, lon: 43.5, page: "areeq.html" },
+      { name: "محمية الجبيل", lat: 27.1, lon: 49.5, page: "jubail.html" },
+      { name: "محمية حرة عويرض", lat: 27.9, lon: 36.9, page: "awairidh.html" },
+      { name: "محمية الإمام تركي بن عبد الله", lat: 28.5, lon: 44.5, page: "turki.html" }
+    ];
+
+    // وضع العلامات
+    reserves.forEach(r => {
+      L.marker([r.lat, r.lon])
+        .addTo(map)
+        .bindPopup(`<b>${r.name}</b><br><a href="${r.page}">اذهب للصفحة</a>`);
+    });
+  </script>
+</body>
+</html>
